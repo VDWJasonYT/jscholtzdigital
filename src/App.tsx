@@ -90,9 +90,7 @@ function PrimaryBtn({ href, children, external = false }: { href: string; childr
 function Logo({ light = false }: { light?: boolean }) {
   return (
     <a href="#top" className="flex items-center gap-2.5" aria-label="JScholtz Digital, back to top">
-      <span className="flex h-9 w-9 items-center justify-center whitespace-nowrap rounded-[10px] bg-ink text-[15px] font-extrabold tracking-[-0.06em] ring-1 ring-white/15">
-        <span className="text-white">J</span><span className="text-brand-light">S</span>
-      </span>
+      <img src="/assets/jsd-logo-400.png" alt="" width={36} height={36} className="h-9 w-9 shrink-0" />
       <span className={`text-[16px] font-bold tracking-[-0.02em] ${light ? "text-white" : "text-ink"}`}>
         JScholtz <span className={light ? "text-brand-light" : "text-brand"}>Digital</span>
       </span>

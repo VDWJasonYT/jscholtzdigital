@@ -10,7 +10,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#1A6FD0" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="JScholtz Digital" />
@@ -27,8 +27,9 @@
     <meta name="twitter:description" content="I design websites for South African dental practices. Patients can call or WhatsApp from the page. I do not promise more bookings. Based in Secunda." />
     <meta name="twitter:image" content="https://jscholtzdigital.com/og-image.png" />
     <link rel="stylesheet" href="/page.css" />
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Dental website design", "serviceType": "Dental website design", "url": "https://jscholtzdigital.com/dental-website-design/", "description": "I design websites for South African dental practices. Patients can call or WhatsApp from the page. I do not promise more bookings. Based in Secunda.", "areaServed": {"@type": "Country", "name": "South Africa"}, "provider": {"@type": "ProfessionalService", "name": "JScholtz Digital", "url": "https://jscholtzdigital.com/", "telephone": "+27615990085", "email": "mrjasonscholtz@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Secunda", "addressRegion": "Mpumalanga", "addressCountry": "ZA"}}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Dental website design", "serviceType": "Dental website design", "url": "https://jscholtzdigital.com/dental-website-design/", "description": "I design websites for South African dental practices. Patients can call or WhatsApp from the page. I do not promise more bookings. Based in Secunda.", "areaServed": {"@type": "Country", "name": "South Africa"}, "provider": {"@type": "ProfessionalService", "name": "JScholtz Digital", "url": "https://jscholtzdigital.com/", "telephone": "+27615990085", "email": "jason@jscholtzdigital.com", "address": {"@type": "PostalAddress", "addressLocality": "Secunda", "addressRegion": "Mpumalanga", "addressCountry": "ZA"}}}</script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you only design dental websites in Secunda?", "acceptedAnswer": {"@type": "Answer", "text": "No. I am based in Secunda. I work with dental practices across South Africa."}}, {"@type": "Question", "name": "Will the website bring new patients?", "acceptedAnswer": {"@type": "Answer", "text": "I can't promise that. The site should make it easy for someone who found the practice to call or send a message. That is not a booking guarantee."}}, {"@type": "Question", "name": "Can you change a site the practice already has?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if the practice owns it and can give me access. I will say what I would keep and what I would change before any rebuild."}}]}</script>
+    <script src="/analytics.js" defer></script>
   </head>
   <body>
     <header class="band">
@@ -108,6 +109,13 @@
           </nav>
         </div>
         <div class="legal">
+          <ul class="legal-links">
+            <li><a href="/privacy/">Privacy policy</a></li>
+            <li><a href="/terms/">Terms of service</a></li>
+            <li><a href="/payment-terms/">Payment terms</a></li>
+            <li><a href="/refunds/">Refund and cancellation</a></li>
+            <li><a href="/cookies/">Cookie notice</a></li>
+          </ul>
           <p>© 2026 JScholtz Digital. Secunda, Mpumalanga, South Africa.</p>
           <p>I only use the details you send to reply to your enquiry. <a href="/privacy/">Privacy policy</a>.</p>
         </div>

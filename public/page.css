@@ -229,3 +229,12 @@ footer { background: #111827; color: #fff; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+
+.legal-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 4px; padding: 0; list-style: none; }
+.legal-links li { font-size: 13px; line-height: 1.5; margin: 0; }
+.legal-links a { color: #d1d5db; }
+
+table.facts { border-collapse: collapse; width: 100%; margin-top: 16px; font-size: 15px; }
+table.facts th, table.facts td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; line-height: 1.5; }
+table.facts th { background: #f3f4f6; font-weight: 600; color: #111827; }

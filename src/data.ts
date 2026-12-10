@@ -111,7 +111,7 @@ export const INDUSTRIES = [
 
 export const PROCESS = [
   { title: "Discover", body: "A 15-minute call about your business, your customers and what the site must do. You get a clear quote." },
-  { title: "Design", body: "We plan the pages and design the look around your brand. You see it and sign it off before we build." },
+  { title: "Design", body: "I plan the pages and design the look around your brand. You see it and sign it off before I build." },
   { title: "Build", body: "A fast, mobile-first build. You review everything on a private preview link and ask for changes." },
   { title: "Launch", body: "Domain, HTTPS, security headers, Google Business Profile and Search Console, all set up and checked." },
   { title: "Care", body: "Updates, backups and edits every month, with security scans on Secure Care. Your site keeps working." },
@@ -144,21 +144,21 @@ export const PACKAGES: Package[] = [
   },
 ];
 
-export const PACKAGE_TERMS = ["50% deposit on setup", "First month paid upfront", "3-month minimum", "No lead guarantees"];
+export const PACKAGE_TERMS = ["50% deposit on setup", "First month paid upfront", "3-month minimum", "No lead guarantees", "Not VAT registered"];
 
-export const STANDALONE: { title: string; priceId: PriceId; note?: string }[] = [
-  { title: "One-page website", priceId: "onePage" },
-  { title: "Multi-page website", priceId: "multiPage" },
-  { title: "Custom web apps", priceId: "customApp", note: "Quoted per project" },
-  { title: "Maintenance", priceId: "care" },
-  { title: "Google Business Profile setup", priceId: "gbp" },
+export const STANDALONE: { title: string; priceId: PriceId; note?: string; includes?: string; timeline?: string }[] = [
+  { title: "One-page website", priceId: "onePage", includes: "Mobile-friendly page with an enquiry form and basic SEO.", timeline: "About 1 week" },
+  { title: "Multi-page website", priceId: "multiPage", includes: "Up to 5 pages, custom design, HTTPS and basic security hardening, local SEO and a Google Business link.", timeline: "2 to 3 weeks" },
+  { title: "Custom web apps", priceId: "customApp", note: "Quoted per project", includes: "Scoped after a free discovery call.", timeline: "8 to 12 weeks" },
+  { title: "Maintenance", priceId: "care", includes: "Hosting checks, updates, backups and 1 hour of changes.", timeline: "Ongoing, monthly" },
+  { title: "Google Business Profile setup", priceId: "gbp", includes: "Create and verify your Google Maps and Search listing, with photos, hours, services and a review link.", timeline: "2 to 3 days" },
   { title: "Ads management", priceId: "ads" },
-  { title: "Website security check", priceId: "security" },
-  { title: "Facebook Ad Generation", priceId: "facebookAds", note: "Ad spend excluded, 3-month minimum" },
+  { title: "Website security check", priceId: "security", includes: "A passive outside review and a written plain-English report.", timeline: "3 to 5 days" },
+  { title: "Facebook Ad Generation", priceId: "facebookAds", note: "Ad spend excluded, 3-month minimum", includes: "Up to 2 campaigns including retargeting, 6 new creatives a month, weekly optimisation, and a monthly cost-per-lead report with a check-in call.", timeline: "Monthly" },
 ];
 
 export const CARE_PLANS = [
-  { name: "Basic Care", where: "Included with Starter", detail: "Hosting checks, updates, backups and small text edits." },
+  { name: "Basic Care", where: "Included with Starter", detail: "Hosting checks, updates, backups and 1 hour of changes." },
   { name: "Secure Care", where: "Included with Growth and Premium", detail: "Everything in Basic Care, plus a monthly security scan, malware cleanup and priority support." },
 ];
 
@@ -170,15 +170,15 @@ export function getFaqs(currency: Currency): { q: string; a: string }[] {
   const starterMonthly = formatPrice("starterMonthly", currency);
   const adSpend = formatPrice("adSpend", currency, { period: false });
   return [
-    { q: "Who do you work with?", a: "Small businesses anywhere that need a website that brings in enquiries. Our live work covers a dental practice, a holiday house, a school and a logistics company." },
-    { q: "Do you work with clients outside South Africa?", a: "Yes. We are based in South Africa and work remote-first, so calls, design reviews and launch all happen online. Prices show in US dollars outside South Africa, and you can switch between rand and dollars on this page." },
+    { q: "Who do you work with?", a: "Small businesses anywhere that need a website that brings in enquiries. My live work covers a dental practice, a holiday house, a school and a logistics company." },
+    { q: "Do you work with clients outside South Africa?", a: "Yes. I am based in South Africa and work remote-first, so calls, design reviews and launch all happen online. Prices show in US dollars outside South Africa, and you can switch between rand and dollars on this page." },
     { q: "How much does a website cost?", a: `A one-page website starts from ${onePage} and a multi-page website from ${multiPage}. Custom web apps start from ${customApp} and are quoted per project. Monthly packages start at ${starterSetup} setup then ${starterMonthly}.` },
-    { q: "What do Basic Care and Secure Care include?", a: "Basic Care covers hosting checks, updates, backups and small text edits. Secure Care is everything in Basic Care, plus a monthly security scan, malware cleanup and priority support." },
-    { q: "Is ad spend included?", a: `No. Ad spend is always extra and paid by you straight to Meta. We suggest at least ${adSpend} a month.` },
-    { q: "Do you guarantee leads or sales?", a: "No. Nobody can honestly guarantee sales. We agree clear goals with you, track them, and report on what ran in plain language." },
-    { q: "Can you take over our existing website or ad account?", a: "Yes. We first check that you own and can access the site and accounts. Then we explain what to keep, what to fix, and whether a rebuild is the better path." },
-    { q: "What is a website security check?", a: "A passive review of your site from the outside, written up in plain English. We only do active testing if you give us written permission first." },
-    { q: "What is an AI video creative?", a: "A short video ad for Facebook and Instagram that we create with AI video tools, based on your business. You approve every creative before it runs." },
-    { q: "Where are you based?", a: "Secunda, Mpumalanga, South Africa. We work remote-first with clients in South Africa and abroad." },
+    { q: "What do Basic Care and Secure Care include?", a: "Basic Care covers hosting checks, updates, backups and 1 hour of changes. Secure Care is everything in Basic Care, plus a monthly security scan, malware cleanup and priority support." },
+    { q: "Is ad spend included?", a: `No. Ad spend is always extra and paid by you straight to Meta. I suggest at least ${adSpend} a month.` },
+    { q: "Do you guarantee leads or sales?", a: "No. Nobody can honestly guarantee sales. I agree clear goals with you, track them, and report on what ran in plain language." },
+    { q: "Can you take over my existing website or ad account?", a: "Yes. I first check that you own and can access the site and accounts. Then I explain what to keep, what to fix, and whether a rebuild is the better path." },
+    { q: "What is a website security check?", a: "A passive review of your site from the outside, written up in plain English. I only do active testing if you give me written permission first." },
+    { q: "What is an AI video creative?", a: "A short video ad for Facebook and Instagram that I create with AI video tools, based on your business. You approve every creative before it runs." },
+    { q: "Where are you based?", a: "Secunda, Mpumalanga, South Africa. I work remote-first with clients in South Africa and abroad." },
   ];
 }

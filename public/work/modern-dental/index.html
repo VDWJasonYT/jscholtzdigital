@@ -10,7 +10,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#1A6FD0" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="JScholtz Digital" />
@@ -29,6 +29,7 @@
     <link rel="stylesheet" href="/page.css" />
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Modern Dental, a dental website in Secunda", "url": "https://jscholtzdigital.com/work/modern-dental/", "description": "What is on the website I built for Modern Dental, Dr Christo Brecher's practice in Secunda. No invented rankings or patient numbers.", "isPartOf": {"@type": "WebSite", "name": "JScholtz Digital", "url": "https://jscholtzdigital.com/"}, "about": {"@type": "Dentist", "name": "Modern Dental", "url": "https://moderndental.co.za/", "address": {"@type": "PostalAddress", "streetAddress": "Medforum Building, Suite 205", "addressLocality": "Secunda", "addressRegion": "Mpumalanga", "postalCode": "2302", "addressCountry": "ZA"}}}</script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Modern Dental a real practice?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is Dr Christo Brecher's dental practice in Secunda, trading as Christo Brecher Inc. The public site is moderndental.co.za. I checked those pages on 19 November 2026."}}, {"@type": "Question", "name": "What results did the website produce?", "acceptedAnswer": {"@type": "Answer", "text": "I am not publishing rankings, traffic or patient numbers here. I do not have figures on this page that I am willing to stand behind."}}]}</script>
+    <script src="/analytics.js" defer></script>
   </head>
   <body>
     <header class="band">
@@ -125,6 +126,13 @@
           </nav>
         </div>
         <div class="legal">
+          <ul class="legal-links">
+            <li><a href="/privacy/">Privacy policy</a></li>
+            <li><a href="/terms/">Terms of service</a></li>
+            <li><a href="/payment-terms/">Payment terms</a></li>
+            <li><a href="/refunds/">Refund and cancellation</a></li>
+            <li><a href="/cookies/">Cookie notice</a></li>
+          </ul>
           <p>© 2026 JScholtz Digital. Secunda, Mpumalanga, South Africa.</p>
           <p>I only use the details you send to reply to your enquiry. <a href="/privacy/">Privacy policy</a>.</p>
         </div>

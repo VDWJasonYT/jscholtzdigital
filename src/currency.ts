@@ -112,6 +112,14 @@ export function formatPrice(
   return out;
 }
 
+/**
+ * Facebook Ad Generation has two set prices: R7,500/month for South African clients
+ * and $2,000/month for international clients. Both are always shown together.
+ */
+export const FACEBOOK_ADS_BOTH = "R7,500/month for South African clients, $2,000/month for international clients";
+export const FACEBOOK_ADS_ZAR = "R7,500/month for South African clients";
+export const FACEBOOK_ADS_USD = "$2,000/month for international clients";
+
 export function currencyLabel(currency: Currency): string {
   return currency === "ZAR" ? "Prices in South African rand (ZAR)." : "Prices in US dollars (USD).";
 }

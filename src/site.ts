@@ -1,5 +1,7 @@
 /** Contact details already published on the site. */
-export const EMAIL = "mrjasonscholtz@gmail.com";
+export const EMAIL = "jason@jscholtzdigital.com";
+export const EMAIL_INFO = "info@jscholtzdigital.com";
+export const EMAIL_BILLING = "billing@jscholtzdigital.com";
 export const WHATSAPP_E164 = "27615990085";
 export const WHATSAPP_DISPLAY = "+27 61 599 0085";
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_E164}`;

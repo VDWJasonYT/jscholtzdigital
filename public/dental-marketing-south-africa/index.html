@@ -10,7 +10,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#1A6FD0" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="JScholtz Digital" />
@@ -27,8 +27,9 @@
     <meta name="twitter:description" content="I look after dental practice websites, Google Business Profiles and ads in South Africa. You approve what runs. I do not guarantee patients." />
     <meta name="twitter:image" content="https://jscholtzdigital.com/og-image.png" />
     <link rel="stylesheet" href="/page.css" />
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Dental marketing", "serviceType": "Dental marketing", "url": "https://jscholtzdigital.com/dental-marketing-south-africa/", "description": "I look after dental practice websites, Google Business Profiles and ads in South Africa. You approve what runs. I do not guarantee patients.", "areaServed": {"@type": "Country", "name": "South Africa"}, "provider": {"@type": "ProfessionalService", "name": "JScholtz Digital", "url": "https://jscholtzdigital.com/", "telephone": "+27615990085", "email": "mrjasonscholtz@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Secunda", "addressRegion": "Mpumalanga", "addressCountry": "ZA"}}}</script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you guarantee new patients from ads?", "acceptedAnswer": {"@type": "Answer", "text": "No. I agree what we will look at, and I report what ran. I do not guarantee leads or sales."}}, {"@type": "Question", "name": "Is the ad budget part of your fee?", "acceptedAnswer": {"@type": "Answer", "text": "No. You pay Meta directly for the ad spend. That spend is separate from my fee."}}, {"@type": "Question", "name": "Who approves the ads?", "acceptedAnswer": {"@type": "Answer", "text": "You do. I do not run a creative until you have approved it."}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Dental marketing", "serviceType": "Dental marketing", "url": "https://jscholtzdigital.com/dental-marketing-south-africa/", "description": "I look after dental practice websites, Google Business Profiles and ads in South Africa. You approve what runs. I do not guarantee patients.", "areaServed": {"@type": "Country", "name": "South Africa"}, "provider": {"@type": "ProfessionalService", "name": "JScholtz Digital", "url": "https://jscholtzdigital.com/", "telephone": "+27615990085", "email": "jason@jscholtzdigital.com", "address": {"@type": "PostalAddress", "addressLocality": "Secunda", "addressRegion": "Mpumalanga", "addressCountry": "ZA"}}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you guarantee new patients from ads?", "acceptedAnswer": {"@type": "Answer", "text": "No. I agree with you what I will look at, and I report what ran. I do not guarantee leads or sales."}}, {"@type": "Question", "name": "Is the ad budget part of your fee?", "acceptedAnswer": {"@type": "Answer", "text": "No. You pay Meta directly for the ad spend. That spend is separate from my fee."}}, {"@type": "Question", "name": "Who approves the ads?", "acceptedAnswer": {"@type": "Answer", "text": "You do. I do not run a creative until you have approved it."}}]}</script>
+    <script src="/analytics.js" defer></script>
   </head>
   <body>
     <header class="band">
@@ -56,11 +57,11 @@
         </ul>
         <p>Ad spend is not my fee. You pay Meta directly. I am not putting prices on this page. The <a href="/">homepage</a> is where the packages are listed.</p>
         <h2>What I will not promise</h2>
-        <p>I do not guarantee leads, bookings or sales. Nobody honest can. We agree what to track, and I tell you what ran in plain language.</p>
+        <p>I do not guarantee leads, bookings or sales. Nobody honest can. I agree with you what to track, and I tell you what ran in plain language.</p>
         <p>I will not run a claim about treatment results that you cannot stand behind. The HPCSA sets advertising rules for practitioners in South Africa. I am not a lawyer and I do not sign a campaign off as compliant. You approve the words first.</p>
         <p>Most practices start with the website itself. That is the <a href="/dental-website-design/">dental website design</a> page. How enquiry details are handled is on the <a href="/popia-websites-for-practices/">POPIA page</a>, which is not legal advice. The site I can point to today is <a href="/work/modern-dental/">Modern Dental</a>.</p>
         <h2>Do you guarantee new patients from ads?</h2>
-        <p>No. I agree what we will look at, and I report what ran. I do not guarantee leads or sales.</p>
+        <p>No. I agree with you what I will look at, and I report what ran. I do not guarantee leads or sales.</p>
         <h2>Is the ad budget part of your fee?</h2>
         <p>No. You pay Meta directly for the ad spend. That spend is separate from my fee.</p>
         <h2>Who approves the ads?</h2>
@@ -111,6 +112,13 @@
           </nav>
         </div>
         <div class="legal">
+          <ul class="legal-links">
+            <li><a href="/privacy/">Privacy policy</a></li>
+            <li><a href="/terms/">Terms of service</a></li>
+            <li><a href="/payment-terms/">Payment terms</a></li>
+            <li><a href="/refunds/">Refund and cancellation</a></li>
+            <li><a href="/cookies/">Cookie notice</a></li>
+          </ul>
           <p>© 2026 JScholtz Digital. Secunda, Mpumalanga, South Africa.</p>
           <p>I only use the details you send to reply to your enquiry. <a href="/privacy/">Privacy policy</a>.</p>
         </div>

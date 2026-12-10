@@ -10,7 +10,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#1A6FD0" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'unsafe-inline'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <style>
       :root { color-scheme: light; }
@@ -83,6 +83,7 @@
       .foot a:hover { color: #4DA3FF; }
       .legal { margin-top: 24px; max-width: 36rem; color: #6b7280; font-size: 12px; line-height: 1.5; }
     </style>
+    <script src="/analytics.js" defer></script>
   </head>
   <body>
     <header class="band">
@@ -115,6 +116,13 @@
     <footer>
       <div class="wrap foot">
         <p><a href="/">JScholtz Digital</a></p>
+                <ul class="legal-links">
+            <li><a href="/privacy/">Privacy policy</a></li>
+            <li><a href="/terms/">Terms of service</a></li>
+            <li><a href="/payment-terms/">Payment terms</a></li>
+            <li><a href="/refunds/">Refund and cancellation</a></li>
+            <li><a href="/cookies/">Cookie notice</a></li>
+          </ul>
         <p class="legal">© 2026 JScholtz Digital. Secunda, Mpumalanga, South Africa.</p>
       </div>
     </footer>

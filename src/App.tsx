@@ -9,7 +9,7 @@ import {
 import {
   CARE_PLANS, getFaqs, INDUSTRIES, PACKAGES, PACKAGE_TERMS, PROCESS, PROJECTS, SERVICES, STANDALONE, type Project,
 } from "./data";
-import { CurrencyProvider, currencyLabel, formatPrice, useCurrency, type Currency } from "./currency";
+import { CurrencyProvider, currencyLabel, formatPrice, useCurrency, FACEBOOK_ADS_ZAR, FACEBOOK_ADS_USD, FACEBOOK_ADS_BOTH, type Currency } from "./currency";
 
 const ICONS: Record<string, typeof FileText> = {
   page: FileText, pages: Files, app: LayoutDashboard, care: LifeBuoy, pin: MapPin, search: Search, ads: Megaphone, shield: ShieldCheck,
@@ -199,12 +199,12 @@ function Hero() {
             Websites that bring in <span className="text-brand-light">business.</span>
           </h1>
           <p className="mt-7 max-w-[34rem] text-[17px] leading-relaxed text-white/75 sm:text-[19px]">
-            We design, build and look after fast, secure websites and web apps for small businesses anywhere. Clear prices, real work you can click through, and one team from first call to launch and beyond.
+            I design, build and look after fast, secure websites and web apps for small businesses anywhere. Clear prices, real work you can click through, and one person from first call to launch and beyond.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
             <PrimaryBtn href={CALENDLY_URL} external>Book a 15-min call</PrimaryBtn>
             <a href={WHATSAPP_QUOTE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-semibold text-white ring-2 ring-white/25 transition hover:bg-white hover:text-ink">
-              <MessageCircle className="h-4 w-4" aria-hidden="true" /> WhatsApp us
+              <MessageCircle className="h-4 w-4" aria-hidden="true" /> WhatsApp me
             </a>
           </div>
           <ul className="mt-10 grid max-w-xl grid-cols-1 gap-3 text-[14px] text-white/70 sm:grid-cols-3">
@@ -325,7 +325,11 @@ function Services() {
                 </span>
                 <h3 className="mt-6 text-[19px] font-bold tracking-[-0.02em] text-ink transition group-hover:text-white">{s.title}</h3>
                 <p className="mt-2 flex-1 text-[15px] leading-relaxed text-slate-600 transition group-hover:text-white/70">{s.body}</p>
-                <p className="mt-6 text-[15px] font-bold text-brand transition group-hover:text-brand-light">{price}</p>
+                {s.title === "Facebook Ad Generation" ? (
+                  <p className="mt-6 text-[15px] font-bold text-brand transition group-hover:text-brand-light">{FACEBOOK_ADS_BOTH}</p>
+                ) : (
+                  <p className="mt-6 text-[15px] font-bold text-brand transition group-hover:text-brand-light">{price}</p>
+                )}
               </li>
             );
           })}
@@ -344,7 +348,7 @@ function Industries() {
           dark
           eyebrow="Industries"
           title={<>Built for businesses <span className="text-brand-light">like yours.</span></>}
-          intro="We work with small businesses in any industry. These are the ones we have live work in today."
+          intro="I work with small businesses in any industry. These are the ones I have live work in today."
         />
         <ul className="mt-14 grid gap-4 md:grid-cols-2">
           {INDUSTRIES.map((ind, i) => (
@@ -375,7 +379,7 @@ function Process() {
   return (
     <section id="process" className="scroll-mt-16 bg-white py-24 sm:py-32">
       <div className={wrap}>
-        <SectionHead eyebrow="How we work" title={<>From first call to <span className="text-brand">launch day.</span></>} intro="Five clear steps, so you always know what happens next and what it costs." />
+        <SectionHead eyebrow="How I work" title={<>From first call to <span className="text-brand">launch day.</span></>} intro="Five clear steps, so you always know what happens next and what it costs." />
         <ol className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
           {PROCESS.map((s, i) => (
             <li key={s.title} className="reveal relative rounded-[22px] bg-paper p-6">
@@ -467,13 +471,23 @@ function Pricing() {
                   <span className="min-w-0">
                     <span className="block text-[15px] font-bold text-ink">{s.title}</span>
                     {s.note && <span className="mt-0.5 block text-[13px] text-slate-500">{s.note}</span>}
+                    {s.includes && <span className="mt-0.5 block text-[13px] leading-snug text-slate-500">{s.includes}</span>}
                   </span>
                   <span className="shrink-0 text-right">
-                    <span className="block text-[15px] font-bold text-brand">{formatPrice(s.priceId, currency)}</span>
+                    {s.title === "Facebook Ad Generation" ? (
+                      <span className="block text-[14px] font-bold leading-snug text-brand">
+                        <span className="block">{FACEBOOK_ADS_ZAR}</span>
+                        <span className="block">{FACEBOOK_ADS_USD}</span>
+                      </span>
+                    ) : (
+                      <span className="block text-[15px] font-bold text-brand">{formatPrice(s.priceId, currency)}</span>
+                    )}
+                    {s.timeline && <span className="mt-0.5 block text-[12px] text-slate-500">{s.timeline}</span>}
                   </span>
                 </li>
               ))}
             </ul>
+            <p className="mt-4 text-[13px] leading-relaxed text-slate-500">Timelines are estimates. They start once I have your deposit and your content. I am not VAT registered, so no VAT is added. Read my <a href="/terms/" className="font-semibold text-brand underline underline-offset-4">terms</a>, <a href="/payment-terms/" className="font-semibold text-brand underline underline-offset-4">payment terms</a> and <a href="/refunds/" className="font-semibold text-brand underline underline-offset-4">refund and cancellation policy</a> before you pay.</p>
           </div>
         </div>
       </div>
@@ -512,7 +526,7 @@ function Faq() {
   return (
     <section id="faq" className="scroll-mt-16 bg-paper py-24 sm:py-32">
       <div className={`${wrap} grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16`}>
-        <SectionHead eyebrow="FAQ" title={<>Questions, <span className="text-brand">answered.</span></>} intro={<>Something else? <a className="font-semibold text-brand underline underline-offset-4" href={WHATSAPP_QUOTE_URL} target="_blank" rel="noopener noreferrer">Ask us on WhatsApp</a>.</>} />
+        <SectionHead eyebrow="FAQ" title={<>Questions, <span className="text-brand">answered.</span></>} intro={<>Something else? <a className="font-semibold text-brand underline underline-offset-4" href={WHATSAPP_QUOTE_URL} target="_blank" rel="noopener noreferrer">Ask me on WhatsApp</a>.</>} />
         <div className="reveal grid gap-3">
           {getFaqs(currency).map((f) => (
             <details key={f.q} className="group rounded-[20px] bg-white px-6 py-5 open:shadow-[0_18px_40px_-30px_rgba(11,18,32,0.45)]">
@@ -569,7 +583,7 @@ function Contact() {
         <div className="reveal">
           <Eyebrow dark>Start a project</Eyebrow>
           <h2 className="h2 mt-5">Let's build something <span className="text-brand-light">that works.</span></h2>
-          <p className="mt-5 max-w-lg text-[18px] leading-relaxed text-white/70">Book a free 15-minute call, or send a message. We reply with clear next steps and a quote in rand or US dollars.</p>
+          <p className="mt-5 max-w-lg text-[18px] leading-relaxed text-white/70">Book a free 15-minute call, or send a message. I reply with clear next steps and a quote in rand or US dollars.</p>
           <div className="mt-9"><PrimaryBtn href={CALENDLY_URL} external>Book a 15-min call</PrimaryBtn></div>
           <ul className="mt-12 grid gap-3 sm:grid-cols-2">
             <li><a href={WHATSAPP_QUOTE_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-2xl bg-white/[0.06] p-4 hover:bg-white/10"><MessageCircle className="h-5 w-5 text-brand-light" aria-hidden="true" /><span><span className="block text-[12px] font-semibold uppercase tracking-[0.12em] text-white/50">WhatsApp</span><span className="font-semibold">{WHATSAPP_DISPLAY}</span></span></a></li>
@@ -590,14 +604,14 @@ function Contact() {
                 {SERVICE_OPTIONS.map((o) => <option key={o}>{o}</option>)}
               </select>
             </label>
-            <label className="text-[14px] font-semibold text-white/80 sm:col-span-2">Message *<textarea name="message" required rows={4} className={input} placeholder="Tell us about your business and what you need." /></label>
+            <label className="text-[14px] font-semibold text-white/80 sm:col-span-2">Message *<textarea name="message" required rows={4} className={input} placeholder="Tell me about your business and what you need." /></label>
           </div>
           {error && <p role="alert" className="mt-4 rounded-xl bg-[#3A1620] px-4 py-3 text-[14px] font-semibold text-[#FFB4C0]">{error}</p>}
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <button type="submit" className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-brand px-5 py-3.5 text-[15px] font-semibold text-white hover:bg-brand-light"><MessageCircle className="h-4 w-4" aria-hidden="true" />Send on WhatsApp</button>
             <button type="button" onClick={(e) => onEmail(e.currentTarget.form)} className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-white px-5 py-3.5 text-[15px] font-semibold text-ink hover:bg-paper"><Mail className="h-4 w-4" aria-hidden="true" />Send by email</button>
           </div>
-          <p id="form-note" className="mt-5 text-[13px] leading-relaxed text-white/50">This opens WhatsApp or your email app with your message filled in. Nothing is stored on our server. We only use your details to reply, in line with POPIA. <a href="/privacy/" className="font-semibold text-white/80 underline underline-offset-4">Privacy policy</a>.</p>
+          <p id="form-note" className="mt-5 text-[13px] leading-relaxed text-white/50">This opens WhatsApp or your email app with your message filled in. Nothing is stored on a server. I only use your details to reply, in line with POPIA. <a href="/privacy/" className="font-semibold text-white/80 underline underline-offset-4">Privacy policy</a>.</p>
         </form>
       </div>
     </section>
@@ -640,7 +654,16 @@ function Footer() {
           </ul>
         </div>
       </div>
-      <div className={`${wrap} mt-14 flex flex-col gap-2 text-[13px] text-white/45 sm:flex-row sm:justify-between`}>
+      <nav aria-label="Legal" className={`${wrap} mt-12 border-t border-white/10 pt-6`}>
+        <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[13px]">
+          <li><a href="/privacy/" className="hover:text-white">Privacy policy</a></li>
+          <li><a href="/terms/" className="hover:text-white">Terms of service</a></li>
+          <li><a href="/payment-terms/" className="hover:text-white">Payment terms</a></li>
+          <li><a href="/refunds/" className="hover:text-white">Refund and cancellation</a></li>
+          <li><a href="/cookies/" className="hover:text-white">Cookie notice</a></li>
+        </ul>
+      </nav>
+      <div className={`${wrap} mt-6 flex flex-col gap-2 text-[13px] text-white/45 sm:flex-row sm:justify-between`}>
         <p>© {new Date().getFullYear()} JScholtz Digital. All rights reserved.</p>
         <p>{currencyLabel(currency)}</p>
       </div>

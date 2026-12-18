@@ -1,8 +1,17 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CalendarDays, Menu, X } from "lucide-react";
 import { CALENDLY_URL, EMAIL, GOOGLE_PROFILE_URL, LINKEDIN_URL, WHATSAPP_DISPLAY, WHATSAPP_QUOTE_URL } from "../site";
 import { currencyLabel, CurrencyProvider, useCurrency } from "../currency";
+import { useHashScroll } from "../hashScroll";
 import { CurrencyToggle, Logo, NAV, PrimaryBtn, useReveal, wrap } from "./ui";
+
+const POLICIES = [
+  { href: "/privacy/", label: "Privacy policy" },
+  { href: "/terms/", label: "Terms of service" },
+  { href: "/payment-terms/", label: "Payment terms" },
+  { href: "/refunds/", label: "Refund and cancellation" },
+  { href: "/cookies/", label: "Cookie notice" },
+];
 
 function navActive(href: string, path: string) {
   if (href === "/") return path === "/";
@@ -13,6 +22,7 @@ function navActive(href: string, path: string) {
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const menuBtn = useRef<HTMLButtonElement>(null);
   const path = typeof window === "undefined" ? "/" : window.location.pathname;
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
@@ -20,6 +30,16 @@ export function Header() {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      menuBtn.current?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
   const solid = scrolled || open;
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${solid ? "bg-ink shadow-[0_10px_30px_-18px_rgba(0,0,0,0.6)]" : "bg-transparent"}`}>
@@ -43,6 +63,7 @@ export function Header() {
             <CalendarDays className="h-4 w-4" aria-hidden="true" /> Book a Consultation
           </a>
           <button
+            ref={menuBtn}
             type="button"
             className="xl:hidden grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white"
             aria-expanded={open}
@@ -104,11 +125,17 @@ export function Footer() {
             <li><a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white">Book a Consultation</a></li>
             <li><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white">LinkedIn</a></li>
             <li><a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white">Google profile</a></li>
-            <li><a href="/privacy/" className="hover:text-white">Privacy policy</a></li>
           </ul>
         </div>
       </div>
-      <div className={`${wrap} mt-14 flex flex-col gap-2 text-[13px] text-white/45 sm:flex-row sm:justify-between`}>
+      <div className={`${wrap} mt-12`}>
+        <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[14px]">
+          {POLICIES.map((item) => (
+            <li key={item.href}><a href={item.href} className="hover:text-white">{item.label}</a></li>
+          ))}
+        </ul>
+      </div>
+      <div className={`${wrap} mt-8 flex flex-col gap-2 text-[13px] text-white/45 sm:flex-row sm:justify-between`}>
         <p>© {new Date().getFullYear()} JScholtz Digital. All rights reserved.</p>
         <p>{currencyLabel(currency)}</p>
       </div>
@@ -118,6 +145,7 @@ export function Footer() {
 
 export function Shell({ children }: { children: ReactNode }) {
   useReveal();
+  useHashScroll();
   return (
     <CurrencyProvider>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-ink">Skip to content</a>

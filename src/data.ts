@@ -170,7 +170,7 @@ export function getFaqs(currency: Currency): { q: string; a: string }[] {
   const starterMonthly = formatPrice("starterMonthly", currency);
   const adSpend = formatPrice("adSpend", currency, { period: false });
   return [
-    { q: "Who do you work with?", a: "Small businesses anywhere that need a website that brings in enquiries. Our live work covers a dental practice, a holiday house, a school and a logistics company." },
+    { q: "Who do you work with?", a: "Businesses that need a website, a web app, or a workflow automated. Our live work covers a dental practice, a holiday house, a school and a logistics company. The AI agents on this site are in development and are not part of that live work yet." },
     { q: "Do you work with clients outside South Africa?", a: "Yes. We are based in South Africa and work remote-first, so calls, design reviews and launch all happen online. Prices show in US dollars outside South Africa, and you can switch between rand and dollars on this page." },
     { q: "How much does a website cost?", a: `A one-page website starts from ${onePage} and a multi-page website from ${multiPage}. Custom web apps start from ${customApp} and are quoted per project. Monthly packages start at ${starterSetup} setup then ${starterMonthly}.` },
     { q: "What do Basic Care and Secure Care include?", a: "Basic Care covers hosting checks, updates, backups and small text edits. Secure Care is everything in Basic Care, plus a monthly security scan, malware cleanup and priority support." },
@@ -180,5 +180,202 @@ export function getFaqs(currency: Currency): { q: string; a: string }[] {
     { q: "What is a website security check?", a: "A passive review of your site from the outside, written up in plain English. We only do active testing if you give us written permission first." },
     { q: "What is an AI video creative?", a: "A short video ad for Facebook and Instagram that we create with AI video tools, based on your business. You approve every creative before it runs." },
     { q: "Where are you based?", a: "Secunda, Mpumalanga, South Africa. We work remote-first with clients in South Africa and abroad." },
+    { q: "Are your AI agents available now?", a: "No. The AI Receptionist, AI Sales Agent, AI Customer Support Agent, AI Administrative Agent, and AI IT Operations Agent are all in development. None of them is ready to deploy." },
+    { q: "How do you price an AI agent?", a: "There is a once-off implementation fee, a monthly managed service, and optional outcome-based pricing. All three are quoted per workflow. Request a quote. We do not guarantee savings or revenue." },
+    { q: "Does this website run an AI agent on my enquiry?", a: "No. This marketing site does not process your enquiry through a live AI agent. The form opens WhatsApp or your email app, and you choose whether to send it. Nothing is stored on our server." },
   ];
 }
+
+export const SERVICE_OPTIONS = [
+  "AI agent",
+  "One-page website",
+  "Multi-page website",
+  "Custom web app",
+  "Monthly package",
+  "Care and maintenance",
+  "Google Business Profile",
+  "SEO",
+  "Ads management",
+  "Website security check",
+  "Not sure yet",
+];
+
+export const AI_PROCESS = [
+  { title: "Discover", body: "We map the workflow, the systems it touches, and what a person still has to approve. You get a clear quote." },
+  { title: "Engineer", body: "We design the agent, the tools it may use, and the hand-off back to your team." },
+  { title: "Deploy", body: "We put it into the workflow with access limited to that job. A sensitive step waits for the approval we agreed." },
+  { title: "Optimise", body: "We review what it did, adjust the workflow, and keep a person accountable for the outcome." },
+];
+
+export const COMPARISON = [
+  { saas: "You log in and do the work yourself.", agent: "An agent carries out the steps you approved." },
+  { saas: "You move information between tools.", agent: "The agent follows a path across the systems you connect." },
+  { saas: "A dashboard shows what happened after the fact.", agent: "You review what the agent did, including what it handed to a person." },
+  { saas: "You license software per seat.", agent: "You pay a once-off implementation fee and a monthly managed service. Request a quote." },
+];
+
+export type Agent = {
+  slug: string;
+  name: string;
+  path: string;
+  status: "In Development";
+  summary: string;
+  suited: string;
+  does: string[];
+  example: string[];
+  limit: string;
+};
+
+export const AGENTS: Agent[] = [
+  {
+    slug: "receptionist",
+    name: "AI Receptionist",
+    path: "/ai-agents/receptionist/",
+    status: "In Development",
+    summary: "Greets people, answers routine questions from wording you approve, and routes anything unusual to a person.",
+    suited: "Front desks that repeat the same hours, directions, and booking questions.",
+    does: [
+      "Answer routine questions from answers you approve",
+      "Point someone to a booking path you already use",
+      "Hand unusual or sensitive questions to a person",
+    ],
+    example: [
+      "A visitor asks for opening hours",
+      "The agent replies with the hours you approved",
+      "A complaint is passed to your team instead of being answered by the agent",
+    ],
+    limit: "This agent is not available to deploy. It does not answer calls or messages on this website.",
+  },
+  {
+    slug: "sales",
+    name: "AI Sales Agent",
+    path: "/ai-agents/sales/",
+    status: "In Development",
+    summary: "Follows up on enquiries, collects the details a person needs, and stops before a commitment you have not approved.",
+    suited: "Teams that want a consistent follow-up on new enquiries.",
+    does: [
+      "Follow up on a new enquiry",
+      "Collect the qualifying details you ask for",
+      "Draft a next step for a person to send",
+    ],
+    example: [
+      "A new enquiry arrives",
+      "The agent prepares a reply and a short list of questions",
+      "A person approves the reply before it is sent",
+    ],
+    limit: "This agent is not available to deploy. It does not send sales messages from this website.",
+  },
+  {
+    slug: "customer-support",
+    name: "AI Customer Support Agent",
+    path: "/ai-agents/customer-support/",
+    status: "In Development",
+    summary: "Answers common support questions from a list you approve, and escalates everything else.",
+    suited: "Support teams with a set of questions that come up every week.",
+    does: [
+      "Reply from answers you have approved",
+      "Ask for the details needed to understand the issue",
+      "Escalate billing, complaints, and anything not on the list",
+    ],
+    example: [
+      "A customer asks a question you have already answered",
+      "The agent drafts that approved answer",
+      "A billing dispute is handed to a person",
+    ],
+    limit: "This agent is not available to deploy. It is not a live helpdesk on this website.",
+  },
+  {
+    slug: "administrative",
+    name: "AI Administrative Agent",
+    path: "/ai-agents/administrative/",
+    status: "In Development",
+    summary: "Prepares routine admin and holds it for a person to accept before anything is filed or sent.",
+    suited: "Teams that spend time rewriting the same updates, notes, and handovers.",
+    does: [
+      "Draft a summary of a note or an email you provide",
+      "Prepare a record for the place you name",
+      "Queue a sensitive change for approval",
+    ],
+    example: [
+      "A note comes in from your team",
+      "The agent drafts a record in the format you set",
+      "A person accepts it before anything is filed",
+    ],
+    limit: "This agent is not available to deploy. It is not connected to your files from this website.",
+  },
+  {
+    slug: "it-operations",
+    name: "AI IT Operations Agent",
+    path: "/ai-agents/it-operations/",
+    status: "In Development",
+    summary: "Watches routine checks and prepares an action a person approves before anything changes.",
+    suited: "Teams that want a first look at a failed check before anyone changes a system.",
+    does: [
+      "Report a failed check in plain language",
+      "Draft the next action",
+      "Wait for a person before a change is made",
+    ],
+    example: [
+      "A routine check fails",
+      "The agent writes what it saw and a proposed next step",
+      "A person decides whether to act",
+    ],
+    limit: "This agent is not available to deploy. It does not monitor or change your systems from this website.",
+  },
+];
+
+export const SECURITY_TODAY = [
+  { title: "HTTPS and security headers", body: "Sites we launch use HTTPS and security headers." },
+  { title: "Passive website security check", body: "A review of a site from the outside, written in plain language. We only do active testing if you give us written permission first." },
+  { title: "Secure Care", body: "A monthly security scan, malware cleanup, and priority support. Included with Growth and Premium." },
+  { title: "Client-side enquiry form", body: "The form runs in your browser. It stores nothing on our server. You send the message yourself on WhatsApp or email, after you tick the POPIA consent box." },
+];
+
+export const SECURITY_PLANNED = [
+  { title: "Human oversight", body: "A person remains accountable for what an agent does." },
+  { title: "Role-based access", body: "An agent only gets the access its job needs." },
+  { title: "Data protection", body: "Client data used by an agent is handled under an agreement you accept before any agent work starts." },
+  { title: "Agent activity logging", body: "A record of what the agent did, so it can be reviewed." },
+  { title: "Approval before sensitive actions", body: "A step that changes money, access, or customer data waits for a person." },
+  { title: "Secure integrations", body: "Connections to your systems use credentials you control." },
+  { title: "Continuous performance monitoring", body: "Ongoing checks that the agent is doing the job you agreed." },
+];
+
+export const TECHNOLOGY_GROUPS: { id: string; title: string; body: string; serviceTitles: string[] }[] = [
+  {
+    id: "software",
+    title: "Custom software and web applications",
+    body: "Booking systems, portals, payment pages, and dashboards built around how your business works. This is one offer, quoted per project.",
+    serviceTitles: ["Custom web apps"],
+  },
+  {
+    id: "websites",
+    title: "Website development",
+    body: "A one-page site or a multi-page site, built mobile first, so people can call, message, or book.",
+    serviceTitles: ["One-page websites", "Multi-page websites"],
+  },
+  {
+    id: "cybersecurity",
+    title: "Cybersecurity",
+    body: "A passive outside review, plus the hosting checks and scans in our care plans. This is not a general security practice.",
+    serviceTitles: ["Website security checks"],
+  },
+  {
+    id: "marketing",
+    title: "Digital marketing",
+    body: "Google Business Profile, Meta ads, and the monthly packages. You approve every ad creative. Ad spend is extra and is paid to Meta.",
+    serviceTitles: ["Google Business Profile", "Ads management"],
+  },
+  {
+    id: "seo",
+    title: "SEO",
+    body: "Search-ready structure, page titles, a sitemap, and Google Search Console. Quoted per site.",
+    serviceTitles: ["SEO"],
+  },
+  {
+    id: "care",
+    title: "Website management",
+    body: "Monthly hosting checks, updates, backups, and small edits. Secure Care adds a monthly security scan.",
+    serviceTitles: ["Care and maintenance"],
+  },
+];

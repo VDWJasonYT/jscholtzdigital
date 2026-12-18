@@ -1,12 +1,11 @@
 # JScholtz Digital: Landing Page
 
-Marketing site for **JScholtz Digital: Web Development & Digital Solutions**
-(Jason Scholtz). Built with React 18 + TypeScript + Vite + Tailwind CSS, with an
-animated WebGPU/WebGL hero background from the `shaders` package.
+Marketing site for **JScholtz Digital**. Built with React 18, TypeScript, Vite, and Tailwind CSS.
+The homepage is a Vite multi-page app. Indexed practice guides stay as static HTML in `public/`.
 
 ## Sections
 
-Hero, About, Services, Process, Pricing, Work, Why work with me, FAQ, Contact, Footer
+Hero, comparison, AI workforce, technology solutions, how it works, pricing, security, work, industries, about, FAQ, contact.
 
 ## Run it locally
 
@@ -32,10 +31,9 @@ The build is a static site in `dist/`. Drop it on any static host:
 | What | Where |
 | --- | --- |
 | Contact details (email, WhatsApp, LinkedIn) | `src/site.ts` |
-| Portfolio, services, prices, FAQ | `src/data.ts` |
-| About images | `src/components/About.tsx` (`SMALL_IMG` / `LARGE_IMG`) |
-| Services & benefits copy | `src/components/Services.tsx`, `src/components/WhyChooseMe.tsx` |
-| Headline / hero copy | `src/components/Hero.tsx` |
+| Portfolio, services, prices, FAQ, agents | `src/data.ts` |
+| Homepage and page sections | `src/sections/blocks.tsx`, `src/pages/` |
+| Headline / hero visual | `src/sections/blocks.tsx`, `src/components/HeroVisual.tsx` |
 
 ## Brand tokens
 
@@ -48,11 +46,7 @@ Single electric-blue accent from the logo: no orange anywhere.
 
 ## Notes
 
-- The hero uses the `shaders` package (`Swirl` → `ChromaFlow` → `FlutedGlass`
-  → `FilmGrain`, layered inside `<Shader>`). On devices whose GPU can't run it,
-  the `onUnavailable` callback swaps in a static blue gradient automatically, so
-  the hero always looks intentional.
-- The enquiry form opens the visitor's email app or WhatsApp with the details
-  filled in. Nothing is stored on a server.
-- The `shaders` bundle is large; that single-chunk size warning at build time is
-  expected and harmless for a static marketing site.
+- The hero illustration is an original SVG. It does not use a 3D library. Motion stops when the visitor prefers reduced motion.
+- The enquiry form opens the visitor's email app or WhatsApp with the details filled in. Nothing is stored on a server. A consent tick is required, and a hidden field is left empty to catch automated submissions.
+- AI agents on the site are marked In Development. Do not describe one as ready to deploy.
+- `npm run check` reads `dist/` after `npm run build` and confirms sitemap URLs, canonicals, published rand prices, and the agent status line.

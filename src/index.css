@@ -51,10 +51,24 @@ body {
 @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 .floaty { animation: floaty 7s ease-in-out infinite; }
 
+.flow-path { stroke-dasharray: 7 9; animation: flow 14s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -320; } }
+.hp-field {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
-  .marquee, .floaty { animation: none; }
+  .marquee, .floaty, .flow-path { animation: none; }
 }
 
 details > summary { list-style: none; cursor: pointer; }

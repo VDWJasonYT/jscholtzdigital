@@ -128,22 +128,16 @@ setting survives every redeploy.
 
 ---
 
-## Step 6: Activate the contact form
+## Step 6: Check the contact form
 
-Only do this after `sales@jscholtzdigital.com` can actually receive mail. Test
-that first by emailing it from your phone.
+The form does not post to a server and does not use FormSubmit. It opens
+WhatsApp or the visitor's email app with the message filled in. Nothing is
+stored on this website.
 
-1. Open the live site, fill in the contact form, submit once.
-2. FormSubmit sends a confirmation email to `sales@jscholtzdigital.com`. Check
-   the spam folder if it's not in the inbox.
-3. Click the activation link in that email.
-4. Submit the form a second time. That one should land in the inbox.
-
-Until you click the link, the form shows an error rather than a false success.
-that's deliberate, so a real enquiry is never silently lost.
-
-To move off FormSubmit later, change `FORM_ENDPOINT` in `src/lib/contact.ts`.
-That's the only place it's referenced.
+1. Open the live site and fill in a name and a message.
+2. Tick the POPIA consent box. The form will not send without it.
+3. Leave the hidden field empty.
+4. Choose WhatsApp or email and confirm the draft opens with your details.
 
 ---
 
@@ -174,4 +168,4 @@ nslookup -type=MX jscholtzdigital.com
 | "Enforce HTTPS" greyed out | Certificate still issuing: wait, then reload |
 | Email vanishes | An old MX record still exists alongside Zoho's |
 | Your mail lands in spam | SPF or DKIM missing or mistyped |
-| Form shows an error | FormSubmit not activated yet (Step 6) |
+| Form will not send | The consent box is unticked, or the name and message are empty |

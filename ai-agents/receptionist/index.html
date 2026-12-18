@@ -10,7 +10,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#0B1220" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta property="og:title" content="AI Receptionist, in development | JScholtz Digital" />
     <meta property="og:description" content="The AI Receptionist is in development and is not available to deploy." />
@@ -26,6 +26,7 @@
         <p><a href="/ai-agents/">All AI agents</a> · <a href="/#contact">Request a Quote</a> · <a href="https://calendly.com/mrjasonscholtz">Book a Free AI Consultation</a></p>
       </main>
     </div>
+    <script src="/analytics.js" defer></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

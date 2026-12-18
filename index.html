@@ -10,7 +10,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#0B1220" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="JScholtz Digital" />
@@ -37,7 +37,7 @@
         "logo": "https://jscholtzdigital.com/apple-touch-icon.png",
         "description": "JScholtz Digital builds and manages AI agents that are in development, and designs, builds and looks after websites and web apps. Based in South Africa, working worldwide.",
         "telephone": "+27615990085",
-        "email": "mrjasonscholtz@gmail.com",
+        "email": "jason@jscholtzdigital.com",
         "foundingDate": "2026-06",
         "founder": { "@type": "Person", "name": "Jason Scholtz" },
         "priceRange": "R700 to R80,000+",
@@ -125,10 +125,11 @@
         <p>The enquiry form asks you to confirm: I agree that JScholtz Digital may use these details only to reply to this enquiry, in line with POPIA. Nothing is stored on our server.</p>
         <h2>Industries</h2>
         <p>Medical and dental (<a href="/dental-website-design/">dental websites</a>, <a href="/medical-practice-website-design/">medical practice websites</a>), hospitality and tourism, education and nonprofits, and logistics and trade. <a href="/industries/">Industries</a>.</p>
-        <p><a href="/technology-solutions/">Technology Solutions</a> · <a href="/privacy/">Privacy policy</a> · <a href="https://wa.me/27615990085">WhatsApp +27 61 599 0085</a> · <a href="mailto:mrjasonscholtz@gmail.com">mrjasonscholtz@gmail.com</a></p>
+        <p><a href="/technology-solutions/">Technology Solutions</a> · <a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms of service</a> · <a href="/payment-terms/">Payment terms</a> · <a href="/refunds/">Refund and cancellation</a> · <a href="/cookies/">Cookie notice</a> · <a href="https://wa.me/27615990085">WhatsApp +27 61 599 0085</a> · <a href="mailto:jason@jscholtzdigital.com">jason@jscholtzdigital.com</a></p>
       </main>
     </div>
     <noscript><p style="text-align:center">This site works best with JavaScript enabled. You can reach us on WhatsApp at +27 61 599 0085.</p></noscript>
+    <script src="/analytics.js" defer></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

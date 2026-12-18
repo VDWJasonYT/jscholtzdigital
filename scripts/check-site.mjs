@@ -11,6 +11,10 @@ const prices = ["R4,500", "R12,000", "R80,000", "R700", "R1,200", "R4,000", "R2,
 const canonicals = {
   "index.html": "https://jscholtzdigital.com/",
   "privacy/index.html": "https://jscholtzdigital.com/privacy/",
+  "terms/index.html": "https://jscholtzdigital.com/terms/",
+  "payment-terms/index.html": "https://jscholtzdigital.com/payment-terms/",
+  "refunds/index.html": "https://jscholtzdigital.com/refunds/",
+  "cookies/index.html": "https://jscholtzdigital.com/cookies/",
   "dental-website-design/index.html": "https://jscholtzdigital.com/dental-website-design/",
   "medical-practice-website-design/index.html": "https://jscholtzdigital.com/medical-practice-website-design/",
   "dental-marketing-south-africa/index.html": "https://jscholtzdigital.com/dental-marketing-south-africa/",
@@ -73,6 +77,16 @@ if (errors.length === 0) {
   if (!privacy.includes("Last updated: 18 December 2026")) fail("Privacy date was not updated.");
   if (!privacy.includes("does not process your personal information through a live AI agent")) fail("Privacy page is missing the live-agent limit.");
   if (!privacy.includes('href="/#portfolio"')) fail("Privacy footer no longer links to /#portfolio.");
+  if (!privacy.includes("Information Officer")) fail("Privacy page is missing the Information Officer.");
+  if (!privacy.includes("jason@jscholtzdigital.com")) fail("Privacy page is missing the business email.");
+
+  const homeAnalytics = readFileSync(join(dist, "analytics.js"), "utf8");
+  if (!homeAnalytics.includes("G-1T6VV9TQPG")) fail("GA4 measurement id missing from analytics.js.");
+  if (!home.includes("/analytics.js")) fail("Homepage is missing analytics.js.");
+  if (!home.includes("https://www.googletagmanager.com")) fail("Homepage CSP does not allow Google Tag Manager.");
+  const vercel = readFileSync(join(root, "vercel.json"), "utf8");
+  if (!vercel.includes("https://www.googletagmanager.com")) fail("vercel.json CSP does not allow Google Tag Manager.");
+  if (!vercel.includes("https://*.google-analytics.com")) fail("vercel.json CSP does not allow Google Analytics.");
 
   const popia = readFileSync(join(dist, "popia-websites-for-practices/index.html"), "utf8");
   if (!popia.includes("This is not legal advice.")) fail("POPIA article changed.");
@@ -93,6 +107,7 @@ if (errors.length === 0) {
   for (const file of walk(dist)) {
     const text = readFileSync(file, "utf8");
     if (text.includes("\u2014")) fail(`Em dash in ${file.replace(dist, "")}`);
+    if (text.includes("mrjasonscholtz@gmail.com")) fail(`Old Gmail address in ${file.replace(dist, "")}`);
     if (/guaranteed savings/i.test(text)) fail(`Forbidden phrase in ${file.replace(dist, "")}`);
     if (/production-ready/i.test(text)) fail(`production-ready in ${file.replace(dist, "")}`);
     if (/now available/i.test(text)) fail(`now available in ${file.replace(dist, "")}`);

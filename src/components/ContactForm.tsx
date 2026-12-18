@@ -22,6 +22,11 @@ export function ContactForm() {
       setError("Please add your name and a short message.");
       return null;
     }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      setError("Please enter a valid email address, or leave the email blank.");
+      form.querySelector<HTMLInputElement>('input[name="email"]')?.focus();
+      return null;
+    }
     if (!consent) {
       setError("Please confirm that we may use these details only to reply to this enquiry.");
       return null;
@@ -62,7 +67,7 @@ export function ContactForm() {
       </div>
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <label className="text-[14px] font-semibold text-white/80">Your name *<input name="name" autoComplete="name" required className={input} placeholder="Jane Smith" /></label>
-        <label className="text-[14px] font-semibold text-white/80">Email<input name="email" type="email" autoComplete="email" className={input} placeholder="you@business.com" /></label>
+        <label className="text-[14px] font-semibold text-white/80">Email<input name="email" type="email" inputMode="email" autoComplete="email" aria-invalid={error.startsWith("Please enter a valid email") || undefined} className={input} placeholder="you@business.com" /></label>
         <label className="text-[14px] font-semibold text-white/80">Business<input name="business" autoComplete="organization" className={input} placeholder="Business name" /></label>
         <label className="text-[14px] font-semibold text-white/80">Interested in
           <select name="service" defaultValue="" className={`${input} [&>option]:text-ink`}>

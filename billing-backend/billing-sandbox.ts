@@ -3,7 +3,7 @@ import { createHash, timingSafeEqual, randomBytes } from "node:crypto";
 const ROOT = Deno.env.get("SUPABASE_URL")!;
 const SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const ANON = Deno.env.get("SUPABASE_ANON_KEY")!;
-const origins = new Set(["https://jscholtzdigital.com","https://www.jscholtzdigital.com","https://jscholtzdigital-preview.vercel.app","http://localhost:5173"]);
+const origins = new Set(["https://jsd-billing-sandbox.vercel.app","https://jsd-billing-sandbox-196y1bcu5-vdwjasonyts-projects.vercel.app","https://jscholtzdigital.com","https://www.jscholtzdigital.com","https://jscholtzdigital-preview.vercel.app","http://localhost:5173"]);
 const sandboxHost = "https://sandbox.payfast.co.za";
 const json = (v:unknown, status=200, origin="") => new Response(JSON.stringify(v), {status,headers:{"Content-Type":"application/json","Cache-Control":"no-store","Access-Control-Allow-Origin":origins.has(origin)?origin:"https://jscholtzdigital.com","Access-Control-Allow-Headers":"authorization, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS","Vary":"Origin"}});
 class ClientError extends Error { constructor(message:string, public status=400){super(message)} }

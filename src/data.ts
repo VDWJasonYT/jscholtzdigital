@@ -180,7 +180,7 @@ export function getFaqs(currency: Currency): { q: string; a: string }[] {
     { q: "What is a website security check?", a: "A passive review of your site from the outside, written up in plain English. We only do active testing if you give us written permission first." },
     { q: "What is an AI video creative?", a: "A short video ad for Facebook and Instagram that we create with AI video tools, based on your business. You approve every creative before it runs." },
     { q: "Where are you based?", a: "Secunda, Mpumalanga, South Africa. We work remote-first with clients in South Africa and abroad." },
-    { q: "Are your AI agents available now?", a: "No. The AI Receptionist, AI Sales Agent, AI Customer Support Agent, AI Administrative Agent, and AI IT Operations Agent are all in development. None of them is ready to deploy." },
+    { q: "Are your AI agents available now?", a: "No. The AI Receptionist, AI Sales Agent, AI Customer Support Agent, AI Administrative Agent, AI IT Operations Agent, and AI Payment Follow-up Agent are all in development. None of them is ready to deploy." },
     { q: "How do you price an AI agent?", a: "There is a once-off implementation fee, a monthly managed service, and optional outcome-based pricing. All three are quoted per workflow. Request a quote. We do not guarantee savings or revenue." },
     { q: "Does this website run an AI agent on my enquiry?", a: "No. This marketing site does not process your enquiry through a live AI agent. The form opens WhatsApp or your email app, and you choose whether to send it. Nothing is stored on our server." },
   ];
@@ -321,6 +321,26 @@ export const AGENTS: Agent[] = [
       "A person decides whether to act",
     ],
     limit: "This agent is not available to deploy. It does not monitor or change your systems from this website.",
+  },
+  {
+    slug: "payment-follow-up",
+    name: "AI Payment Follow-up Agent",
+    path: "/ai-agents/payment-follow-up/",
+    status: "In Development",
+    summary: "Designed to help businesses follow up on overdue invoices with respectful reminders, without requiring the owner to chase every payment.",
+    suited: "Restaurants, service businesses and other teams that invoice customers and want a consistent, respectful follow-up process.",
+    does: [
+      "Review outstanding invoice information from an approved accounting source",
+      "Prepare polite, personalised payment reminders at agreed intervals for human approval",
+      "Pause follow-ups when payment is confirmed or contact is not permitted",
+      "Refer disputes, uncertain payments and sensitive cases to your team",
+    ],
+    example: [
+      "An invoice becomes overdue and the payment status is checked",
+      "The agent prepares a friendly reminder for a person to review",
+      "Confirmed payments stop further reminders; disputes go to an authorised person",
+    ],
+    limit: "This agent is in development and not available to deploy. It does not access invoices, collect money, or send messages from this website. It cannot guarantee payment.",
   },
 ];
 

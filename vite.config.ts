@@ -15,6 +15,7 @@ export default defineConfig({
         support: page("./ai-agents/customer-support/index.html"),
         admin: page("./ai-agents/administrative/index.html"),
         itops: page("./ai-agents/it-operations/index.html"),
+        paymentFollowUp: page("./ai-agents/payment-follow-up/index.html"),
         technology: page("./technology-solutions/index.html"),
         industries: page("./industries/index.html"),
       },

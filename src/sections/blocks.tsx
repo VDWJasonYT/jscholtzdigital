@@ -54,7 +54,7 @@ export function Hero() {
             <SecondaryBtn href={CALENDLY_URL} external>Book a Free AI Consultation</SecondaryBtn>
           </div>
           <ul className="mt-10 grid max-w-xl grid-cols-1 gap-3 text-[14px] text-white/70 sm:grid-cols-3">
-            {["Five agents, all in development", "Websites and web apps, live now", currency === "USD" ? "Prices in US dollars" : "Prices in South African rand"].map((t) => (
+            {["Six agents, all in development", "Websites and web apps, live now", currency === "USD" ? "Prices in US dollars" : "Prices in South African rand"].map((t) => (
               <li key={t} className="flex items-start gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-light" aria-hidden="true" />{t}</li>
             ))}
           </ul>
@@ -109,7 +109,7 @@ export function WorkforceSection({ detailed = false }: { detailed?: boolean }) {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHead
             eyebrow="AI workforce"
-            title={<>Five agents. <span className="text-brand">None live yet.</span></>}
+            title={<>Six agents. <span className="text-brand">None live yet.</span></>}
             intro="Each agent below is in development. We will not describe one as ready to deploy until it is."
           />
           {!detailed && <a href="/ai-agents/" className="reveal inline-flex items-center gap-2 text-[15px] font-bold text-ink underline decoration-brand decoration-2 underline-offset-[6px]">Explore AI Agents<ArrowRight className="h-4 w-4" aria-hidden="true" /></a>}
@@ -413,7 +413,7 @@ export function AboutSection() {
         <div className="reveal">
           <Eyebrow>About</Eyebrow>
           <h2 className="h2 mt-5 text-ink">Live websites today. <span className="text-brand">AI agents next.</span></h2>
-          <p className="mt-5 text-[17px] leading-relaxed text-slate-600">JScholtz Digital is based in Secunda and works with clients anywhere. The websites in Our Work are live. The five AI agents are in development and are not ready to deploy.</p>
+          <p className="mt-5 text-[17px] leading-relaxed text-slate-600">JScholtz Digital is based in Secunda and works with clients anywhere. The websites in Our Work are live. The six AI agents are in development and are not ready to deploy.</p>
         </div>
         <ul className="reveal grid gap-4 sm:grid-cols-2">
           {[

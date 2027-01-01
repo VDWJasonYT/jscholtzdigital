@@ -26,6 +26,7 @@ const canonicals = {
   "ai-agents/customer-support/index.html": "https://jscholtzdigital.com/ai-agents/customer-support/",
   "ai-agents/administrative/index.html": "https://jscholtzdigital.com/ai-agents/administrative/",
   "ai-agents/it-operations/index.html": "https://jscholtzdigital.com/ai-agents/it-operations/",
+  "ai-agents/payment-follow-up/index.html": "https://jscholtzdigital.com/ai-agents/payment-follow-up/",
   "technology-solutions/index.html": "https://jscholtzdigital.com/technology-solutions/",
   "industries/index.html": "https://jscholtzdigital.com/industries/",
 };
@@ -67,12 +68,15 @@ if (errors.length === 0) {
     if (!home.includes(price)) fail(`Published rand price missing from homepage fallback: ${price}`);
   }
 
-  const agentPages = ["ai-agents/index.html", "ai-agents/receptionist/index.html", "ai-agents/sales/index.html", "ai-agents/customer-support/index.html", "ai-agents/administrative/index.html", "ai-agents/it-operations/index.html"];
+  const agentPages = ["ai-agents/index.html", "ai-agents/receptionist/index.html", "ai-agents/sales/index.html", "ai-agents/customer-support/index.html", "ai-agents/administrative/index.html", "ai-agents/it-operations/index.html", "ai-agents/payment-follow-up/index.html"];
   for (const rel of agentPages) {
     const html = readFileSync(join(dist, rel), "utf8");
     if (!html.includes("In Development")) fail(`${rel} does not say In Development.`);
   }
 
+  const payment = readFileSync(join(dist, "ai-agents/payment-follow-up/index.html"), "utf8");
+  if (!payment.includes("AI Payment Follow-up Agent") || !payment.includes("does not access invoices, collect money or send reminders")) fail("Payment follow-up development disclaimer missing.");
+  if (!locs.includes("https://jscholtzdigital.com/ai-agents/payment-follow-up/")) fail("Payment follow-up missing from sitemap.");
   const privacy = readFileSync(join(dist, "privacy/index.html"), "utf8");
   if (!privacy.includes("Last updated: 18 December 2026")) fail("Privacy date was not updated.");
   if (!privacy.includes("does not process your personal information through a live AI agent")) fail("Privacy page is missing the live-agent limit.");
